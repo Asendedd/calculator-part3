@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Sederhana</title>
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
+  integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" 
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="bg-light">
+  <div class="container mt-5">
+    <div class="card mx-auto shadow" style="max-width: 400px;">
+      <div class="card-body">
+        <h3><i class="fa-solid fa-calculator"></i>Mari Berhitung >:P</h3>
+        
+        <div class="mb-3">
+          <label for="angka1" class="form-label">Angka Pertama</label>
+          <input type="number" id="angka1" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+          <label for="angka2" class="form-label">Angka Kedua</label>
+          <input type="number" id="angka2" class="form-control" />
+        </div>
+
+        <div class="row text-center">
+          <button class="btn btn-primary" onclick="hitung('+')">+</button>
+          <button class="btn btn-info text-white" onclick="hitung('-')">-</button>
+          <button class="btn btn-success" onclick="hitung('*')">×</button>
+          <button class="btn btn-warning" onclick="hitung('/')">÷</button>
+        </div>
+
+        <h5 class="text-center">Hasil: <span id="hasil">0</span></h5>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Kalkulator Script -->
+  <script>
+    function hitung(operator) {
+      const angka1 = parseFloat(document.getElementById("angka1").value);
+      const angka2 = parseFloat(document.getElementById("angka2").value);
+      let hasil = 0;
+
+      if (isNaN(angka1) || isNaN(angka2)) {
+        hasil = "Masukkan angka valid!";
+      } else {
+        switch (operator) {
+          case "+":
+            hasil = angka1 + angka2;
+            break;
+          case "-":
+            hasil = angka1 - angka2;
+            break;
+          case "*":
+            hasil = angka1 * angka2;
+            break;
+          case "/":
+            hasil = angka2 !== 0 ? angka1 / angka2 : "Tidak bisa bagi 0";
+            break;
+        }
+      }
+
+
+
+      document.getElementById("hasil").textContent = hasil;
+    }
+  </script>
+</body>
+
+<div class="row text-center">
+    <div class="col">
+        <small class="text-primary">
+            Nama: Kenobi Wahyu Hidayat<br>
+            NIM: 24/542289/SV/25026<br>
+            Kelas: B
+        </small>
+    </div>
+  </div> 
+
+</html>
